@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portofolio Personal Muhammad Paisal — GIS Analyst & Urban Regional Planning, Pemetaan Spasial, Kajian Tata Ruang (RDTR/RTRW), dan WebGIS." />
+  <meta name="theme-color" content="#0d1117" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://fxxsxl.cloud/" />
+  <meta property="og:title" content="Muhammad Paisal — GIS Analyst & Urban Regional Planning" />
+  <meta property="og:description" content="Mengintegrasikan analisis geospasial, penginderaan jauh, dan perencanaan wilayah & kota (RDTR/RTRW) — Samarinda, Kalimantan Timur." />
+  <meta property="og:image" content="https://fxxsxl.cloud/assets/avatar.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d1117'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%232f81f7' stroke-width='4'/%3E%3Cpath d='M12 32h40M32 12c-7 7-7 33 0 40M32 12c7 7 7 33 0 40' fill='none' stroke='%2338bdf8' stroke-width='3'/%3E%3C/svg%3E" />
+  <title>Muhammad Paisal — GIS Analyst &amp; Urban Regional Planning</title>
+
+  <!-- Fonts: Satoshi (Fontshare) + Plus Jakarta Sans & JetBrains Mono (Google Fonts) -->
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Icons: RemixIcon -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Layer (Rotating Aura Blobs + Subtle Architectural Grid) -->
+  <div class="ambient-bg" id="ambientBg" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <svg class="aura-svg aura-svg--one" viewBox="0 0 1220 1338" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="610" cy="520" r="410" fill="url(#auraGrad1)" />
+      <rect x="413" y="640" width="394" height="559" rx="197" fill="url(#auraGrad2)" />
+      <defs>
+        <linearGradient id="auraGrad1" x1="610" y1="110" x2="610" y2="930" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#00C2FF" stop-opacity="0" />
+          <stop offset="1" stop-color="#FF29C3" />
+        </linearGradient>
+        <linearGradient id="auraGrad2" x1="610" y1="640" x2="610" y2="1199" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#184BFF" stop-opacity="0" />
+          <stop offset="1" stop-color="#174AFF" />
+        </linearGradient>
+      </defs>
+    </svg>
+    <svg class="aura-svg aura-svg--two" viewBox="0 0 1220 1338" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="610" cy="520" r="410" fill="url(#auraGrad3)" />
+      <rect x="413" y="640" width="394" height="559" rx="197" fill="url(#auraGrad4)" />
+      <defs>
+        <linearGradient id="auraGrad3" x1="610" y1="110" x2="610" y2="930" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#00C2FF" stop-opacity="0" />
+          <stop offset="1" stop-color="#2F81F7" />
+        </linearGradient>
+        <linearGradient id="auraGrad4" x1="610" y1="640" x2="610" y2="1199" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#8B5CF6" stop-opacity="0" />
+          <stop offset="1" stop-color="#FF29C3" />
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <!-- Main Centered Stage -->
+  <main class="stage">
+    <div class="card-shell">
+      <article class="portfolio-card" id="portfolioCard">
+        <!-- Cursor Spotlight Overlay -->
+        <div class="card-spotlight" aria-hidden="true"></div>
+
+        <!-- Top Utility Bar: Status + Live Clock + Share & Theme Controls -->
+        <div class="card-topbar">
+          <div class="topbar-meta">
+            <span class="status-pill" id="statusPill">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="statusLabel">Tersedia untuk proyek GIS &amp; Tata Ruang</span>
+            </span>
+            <span class="clock-pill" id="clockPill" title="Waktu lokal">
+              <i class="ri-time-line" aria-hidden="true"></i>
+              <span id="liveClock">--:--</span>
+            </span>
+          </div>
+
+          <div class="topbar-actions">
+            <button type="button" class="icon-btn" id="shareBtn" aria-label="Salin tautan portofolio" title="Salin tautan">
+              <i class="ri-share-forward-line" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Ganti tema terang atau gelap" title="Ganti tema (T)">
+              <i class="ri-sun-line" id="themeIcon" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Profile Header -->
+        <header class="profile-head">
+          <div class="avatar-wrap">
+            <div class="avatar-ring">
+              <img src="assets/avatar.jpg?v=2" alt="Foto profil Muhammad Paisal" class="avatar-img" id="profileAvatar" />
+            </div>
+            <span class="avatar-online" aria-hidden="true"></span>
+          </div>
+
+          <div class="profile-info">
+            <div class="profile-name-row">
+              <h1 class="profile-name" id="profileName">Muhammad Paisal</h1>
+              <span class="verified-badge" id="verifiedBadge" title="Profil Terverifikasi">
+                <i class="ri-verified-badge-fill" aria-hidden="true"></i>
+              </span>
+            </div>
+            <p class="profile-role" id="profileRole">
+              GIS Analyst &amp; Urban Regional Planning — <em>Samarinda, Kalimantan Timur</em>
+            </p>
+            <div class="profile-sub-actions">
+              <a href="https://instagram.com/fxxsxl_" target="_blank" rel="noopener noreferrer" class="handle-link" id="profileHandle">@fxxsxl_</a>
+              <span class="dot-sep" aria-hidden="true">•</span>
+              <button type="button" class="inline-copy-btn" id="quickCopyEmailBtn" title="Salin alamat email">
+                <i class="ri-file-copy-line" aria-hidden="true"></i>
+                <span id="quickEmailText">contact@fxxsxl.cloud</span>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Biography & Quick Metrics + Primary CTA -->
+        <section class="profile-bio-section" aria-label="Tentang saya">
+          <p class="profile-bio" id="profileBio"></p>
+
+          <div class="profile-strip">
+            <div class="metrics-row" id="metricsRow"></div>
+            <button type="button" class="cta-btn" id="openContactBtn">
+              <i class="ri-send-plane-fill" aria-hidden="true"></i>
+              <span id="ctaBtnLabel">Diskusi Proyek</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Interactive Tabbed Portfolio Section -->
+        <section class="portfolio-tabs" aria-label="Konten Portofolio">
+          <!-- Tab Bar with Animated Pill & Fade Mask -->
+          <div class="tab-bar-wrap">
+            <div class="tab-bar" id="tabBar" role="tablist" aria-label="Kategori Portofolio">
+              <div class="tab-indicator" id="tabIndicator" aria-hidden="true"></div>
+              <!-- Tabs injected dynamically from config.js -->
+            </div>
+            <div class="tab-fade-right" id="tabFadeRight" aria-hidden="true"></div>
+          </div>
+
+          <!-- Scrollable Content Panel with Bottom Fade Mask -->
+          <div class="tab-viewport-wrap">
+            <div class="tab-viewport" id="tabViewport" role="tabpanel" tabindex="0">
+              <!-- Active tab panel rendered here -->
+            </div>
+            <div class="content-fade-bottom" id="contentFadeBottom" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <!-- Footer: Social Media Dock & Subtle Hint -->
+        <footer class="card-footer">
+          <nav class="social-dock" id="socialDock" aria-label="Tautan media sosial"></nav>
+          <div class="footer-meta">
+            <span class="kbd-hint" aria-hidden="true">
+              <kbd>1</kbd>–<kbd>5</kbd> pindah tab · <kbd>T</kbd> tema
+            </span>
+            <span class="copyright-text" id="footerCopyright"></span>
+          </div>
+        </footer>
+      </article>
+    </div>
+  </main>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle" hidden>
+    <div class="modal-dialog modal-dialog--project">
+      <button type="button" class="modal-close" data-close-modal aria-label="Tutup detail proyek">
+        <i class="ri-close-line" aria-hidden="true"></i>
+      </button>
+
+      <div class="project-banner" id="projectModalBanner">
+        <div class="project-banner-pattern" aria-hidden="true"></div>
+        <div class="project-banner-inner">
+          <div class="project-banner-icon" id="projectModalIcon"></div>
+          <div class="project-banner-badges">
+            <span class="banner-pill" id="projectModalCategory"></span>
+            <span class="banner-pill banner-pill--year" id="projectModalYear"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <h2 class="modal-title" id="projectModalTitle"></h2>
+        <p class="modal-subtitle" id="projectModalSubtitle"></p>
+
+        <div class="project-role-bar">
+          <i class="ri-user-star-line" aria-hidden="true"></i>
+          <span>Peran: <strong id="projectModalRole"></strong></span>
+        </div>
+
+        <p class="modal-desc" id="projectModalSummary"></p>
+
+        <div class="modal-section">
+          <h3 class="modal-section-title">Sorotan Utama</h3>
+          <ul class="highlight-list" id="projectModalHighlights"></ul>
+        </div>
+
+        <div class="modal-section">
+          <h3 class="modal-section-title">Teknologi</h3>
+          <div class="stack-pills" id="projectModalStack"></div>
+        </div>
+
+        <div class="modal-actions">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-primary" id="projectModalLive">
+            <span>Lihat Peta / Demo</span>
+            <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+          </a>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary" id="projectModalRepo">
+            <i class="ri-github-line" aria-hidden="true"></i>
+            <span>Skrip / Repo</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Modal -->
+  <div class="modal-backdrop" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle" hidden>
+    <div class="modal-dialog modal-dialog--contact">
+      <button type="button" class="modal-close" data-close-modal aria-label="Tutup form kontak">
+        <i class="ri-close-line" aria-hidden="true"></i>
+      </button>
+
+      <div class="modal-body">
+        <div class="contact-header">
+          <div class="contact-icon-badge">
+            <i class="ri-mail-send-line" aria-hidden="true"></i>
+          </div>
+          <div>
+            <h2 class="modal-title" id="contactModalTitle">Mari Berkolaborasi</h2>
+            <p class="modal-subtitle" id="contactResponseTime">Biasanya membalas dalam &lt; 24 jam</p>
+          </div>
+        </div>
+
+        <div class="contact-quick-grid">
+          <button type="button" class="quick-contact-card" id="modalCopyEmailBtn">
+            <i class="ri-mail-line" aria-hidden="true"></i>
+            <div class="quick-contact-text">
+              <span class="quick-contact-label">Email Langsung</span>
+              <strong id="modalEmailValue">contact@fxxsxl.cloud</strong>
+            </div>
+            <i class="ri-file-copy-line quick-contact-end" aria-hidden="true"></i>
+          </button>
+
+          <a href="#" target="_blank" rel="noopener noreferrer" class="quick-contact-card" id="modalWhatsappLink">
+            <i class="ri-whatsapp-line" aria-hidden="true"></i>
+            <div class="quick-contact-text">
+              <span class="quick-contact-label">WhatsApp</span>
+              <strong id="modalWhatsappValue">+62 812-3456-7890</strong>
+            </div>
+            <i class="ri-arrow-right-up-line quick-contact-end" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-row">
+            <label class="form-field">
+              <span>Nama Anda</span>
+              <input type="text" name="name" id="contactName" placeholder="Budi Santoso" required />
+            </label>
+            <label class="form-field">
+              <span>Email</span>
+              <input type="email" name="email" id="contactEmail" placeholder="budi@email.com" required />
+            </label>
+          </div>
+
+          <label class="form-field">
+            <span>Topik / Layanan</span>
+            <input type="text" name="subject" id="contactSubject" placeholder="Pemetaan RDTR / Analisis Spasial / Urban Planning / WebGIS" required />
+          </label>
+
+          <label class="form-field">
+            <span>Pesan Singkat</span>
+            <textarea name="message" id="contactMessage" rows="3" placeholder="Ceritakan singkat area kajian, jenis data spasial, atau kebutuhan pemetaan Anda..." required></textarea>
+          </label>
+
+          <button type="submit" class="btn-primary btn-full">
+            <i class="ri-send-plane-fill" aria-hidden="true"></i>
+            <span>Kirim Pesan via Email</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <i class="ri-checkbox-circle-fill" aria-hidden="true"></i>
+    <span id="toastMessage">Berhasil disalin</span>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
