@@ -19,6 +19,7 @@
     card: document.getElementById("portfolioCard"),
     statusPill: document.getElementById("statusPill"),
     statusLabel: document.getElementById("statusLabel"),
+    statusLabelShort: document.getElementById("statusLabelShort"),
     liveClock: document.getElementById("liveClock"),
     langToggleBtn: document.getElementById("langToggleBtn"),
     langCode: document.getElementById("langCode"),
@@ -364,6 +365,7 @@
 
     const locationText = enP?.location || p.location;
     const availLabel = enP?.availabilityLabel || p.availability?.label;
+    const availShortLabel = enP?.availabilityShortLabel || p.availability?.shortLabel || availLabel;
     const bioText = enP?.bio || p.bio;
     const geoPlace = enP?.geoPlace || p.geoSignature?.place;
     const ctaLabel = enC?.ctaLabel || c.ctaLabel || "Hubungi Saya";
@@ -384,6 +386,7 @@
 
     if (p.availability && p.availability.show) {
       dom.statusLabel.textContent = availLabel;
+      if (dom.statusLabelShort) dom.statusLabelShort.textContent = availShortLabel;
       dom.statusPill.hidden = false;
     } else {
       dom.statusPill.hidden = true;

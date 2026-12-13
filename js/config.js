@@ -29,6 +29,7 @@ window.PORTFOLIO_CONFIG = {
       show: true,
       available: true,
       label: "Tersedia untuk proyek GIS & Tata Ruang",
+      shortLabel: "Tersedia · GIS",
     },
     timezone: "Asia/Makassar", // Ubah ke "Asia/Jakarta" (WIB) jika diperlukan
     timezoneLabel: "WITA",
@@ -235,6 +236,7 @@ window.PORTFOLIO_CONFIG = {
     profile: {
       location: "Samarinda, East Kalimantan",
       availabilityLabel: "Available for GIS & Spatial Planning",
+      availabilityShortLabel: "Available · GIS",
       bio: "Integrating geospatial analysis, remote sensing, and urban & regional planning to deliver thematic maps, spatial zoning studies (RDTR/RTRW), and sustainable development insights.",
       geoPlace: "Samarinda, East Kalimantan",
     },
