@@ -61,6 +61,28 @@ window.PORTFOLIO_CONFIG = {
   // TAB 1: Proyek GIS & Urban Regional Planning Pilihan
   projects: [
     {
+      id: "webgis-pengadaan-tanah-ikn",
+      title: "WebGIS Pengadaan Tanah BPBPK Kaltim",
+      subtitle: "Portal Bidang Tanah, Patok & Plang BMN — Kawasan IKN",
+      year: "2026",
+      category: "WebGIS · Live",
+      role: "GIS Analyst & WebGIS Developer",
+      icon: "ri-global-line",
+      accent: "#2f81f7",
+      gradient: "linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 55%, #10b981 100%)",
+      summary:
+        "Portal WebGIS interaktif Kementerian PU (BPBPK Kalimantan Timur) untuk pemantauan pengadaan tanah kawasan IKN/Sepaku (KIPP 1A, SubWP 1B, IPA, Transmisi, IPAL & TPST), patok batas, dan Plang BMN dengan sinkronisasi Google Sheets secara real-time.",
+      highlights: [
+        "Menyajikan 1.264 objek spasial tersinkronisasi Google Sheets (759 bidang tanah, 426 patok, & 82 Plang BMN)",
+        "Fitur pencarian NIS/pemilik/koordinat, editor simbologi layer, pengukuran luas/jarak, serta digitasi ekspor GeoJSON",
+        "Mendukung 5 basemap, overlay Pola Ruang, unggah data GeoJSON/KML/CSV/WMS, dan mode perspektif 3D Kadaster",
+      ],
+      stack: ["Leaflet.js", "GeoJSON", "Google Sheets", "JavaScript"],
+      liveUrl: "https://lahan.fxxsxl.cloud/",
+      repoUrl: "https://github.com/fxxsxl-id",
+      featured: true,
+    },
+    {
       id: "rdtr-zonasi-tata-ruang",
       title: "Penyusunan Peta RDTR & Zonasi Tata Ruang",
       subtitle: "Pola Ruang, Struktur Ruang & Standar Geodatabase BIG",
@@ -68,8 +90,8 @@ window.PORTFOLIO_CONFIG = {
       category: "Urban Planning",
       role: "GIS Analyst & Urban Planner",
       icon: "ri-building-2-line",
-      accent: "#2f81f7",
-      gradient: "linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #38bdf8 100%)",
+      accent: "#6366f1",
+      gradient: "linear-gradient(135deg, #4338ca 0%, #6366f1 55%, #38bdf8 100%)",
       summary:
         "Penyusunan peta dasar skala 1:5.000, analisis pola ruang, struktur ruang, serta peraturan zonasi wilayah perkotaan sesuai pedoman teknis ATR/BPN dan kaidah kartografi BIG.",
       highlights: [
@@ -79,7 +101,7 @@ window.PORTFOLIO_CONFIG = {
       ],
       stack: ["QGIS", "ArcGIS Pro", "Geodatabase BIG", "RDTR"],
       liveUrl: "https://example.com",
-      repoUrl: "https://github.com/fxxsxl_",
+      repoUrl: "https://github.com/fxxsxl-id",
       featured: true,
     },
     {
@@ -101,7 +123,7 @@ window.PORTFOLIO_CONFIG = {
       ],
       stack: ["Google Earth Engine", "Sentinel-2", "QGIS", "Python"],
       liveUrl: "https://example.com",
-      repoUrl: "https://github.com/fxxsxl_",
+      repoUrl: "https://github.com/fxxsxl-id",
       featured: true,
     },
     {
@@ -123,29 +145,7 @@ window.PORTFOLIO_CONFIG = {
       ],
       stack: ["ArcGIS Pro", "DEMNAS", "AHP Overlay", "Analisis SKL"],
       liveUrl: "https://example.com",
-      repoUrl: "https://github.com/fxxsxl_",
-      featured: false,
-    },
-    {
-      id: "webgis-tata-ruang",
-      title: "Dashboard WebGIS Tata Ruang & Aset Kota",
-      subtitle: "Peta Interaktif Pola Ruang, Infrastruktur & Fasilitas Publik",
-      year: "2025",
-      category: "WebGIS",
-      role: "WebGIS & Spatial Data Specialist",
-      icon: "ri-global-line",
-      accent: "#6366f1",
-      gradient: "linear-gradient(135deg, #4338ca 0%, #6366f1 55%, #a855f7 100%)",
-      summary:
-        "Portal WebGIS interaktif untuk visualisasi rencana pola ruang, kondisi jaringan jalan, dan sebaran fasilitas publik perkotaan dengan filter spasial real-time.",
-      highlights: [
-        "Optimasi layer GeoJSON/Vector Tiles hingga 25.000+ persil tetap lancar di browser",
-        "Fitur cek peruntukan ruang, pencarian lokasi, ukur jarak/luas, dan ekspor CSV",
-        "Basis data geospasial terpusat menggunakan PostgreSQL/PostGIS & GeoServer",
-      ],
-      stack: ["Leaflet.js", "PostGIS", "GeoServer", "QGIS"],
-      liveUrl: "https://example.com",
-      repoUrl: "https://github.com/fxxsxl_",
+      repoUrl: "https://github.com/fxxsxl-id",
       featured: false,
     },
     {
@@ -167,7 +167,7 @@ window.PORTFOLIO_CONFIG = {
       ],
       stack: ["ArcGIS Pro", "Network Analyst", "GeoPandas", "OSM"],
       liveUrl: "https://example.com",
-      repoUrl: "https://github.com/fxxsxl_",
+      repoUrl: "https://github.com/fxxsxl-id",
       featured: false,
     },
   ],
@@ -278,6 +278,12 @@ window.PORTFOLIO_CONFIG = {
   // TAB 5: Tautan & Sumber Daya
   links: [
     {
+      title: "WebGIS Pengadaan Tanah BPBPK Kaltim",
+      subtitle: "Portal peta interaktif bidang tanah, patok, & Plang BMN (lahan.fxxsxl.cloud)",
+      icon: "ri-global-line",
+      url: "https://lahan.fxxsxl.cloud/",
+    },
+    {
       title: "Lihat & Unduh Curriculum Vitae (CV)",
       subtitle: "Ringkasan pengalaman GIS, perencanaan wilayah/kota, & sertifikasi",
       icon: "ri-file-text-line",
@@ -294,13 +300,7 @@ window.PORTFOLIO_CONFIG = {
       title: "Skrip Google Earth Engine & Python GIS",
       subtitle: "Repositori analisis urban sprawl, otomatisasi QGIS, & GeoPandas",
       icon: "ri-github-line",
-      url: "https://github.com/fxxsxl_",
-    },
-    {
-      title: "Catatan GIS & Perencanaan Wilayah/Kota",
-      subtitle: "Artikel praktis seputar RDTR, analisis SKL, DEMNAS, & kartografi",
-      icon: "ri-article-line",
-      url: "https://medium.com/@fxxsxl_",
+      url: "https://github.com/fxxsxl-id",
     },
     {
       title: "Konsultasi Proyek GIS & Tata Ruang",
@@ -314,10 +314,10 @@ window.PORTFOLIO_CONFIG = {
   // Media Sosial (Dock Bawah)
   socials: [
     { name: "LinkedIn (@fxxsxl)", icon: "ri-linkedin-fill", url: "https://www.linkedin.com/in/fxxsxl/" },
-    { name: "GitHub (@fxxsxl_)", icon: "ri-github-fill", url: "https://github.com/fxxsxl_" },
+    { name: "GitHub (@fxxsxl-id)", icon: "ri-github-fill", url: "https://github.com/fxxsxl-id" },
     { name: "Instagram (@fxxsxl_)", icon: "ri-instagram-line", url: "https://instagram.com/fxxsxl_" },
     { name: "X / Twitter (@fxxsxl_)", icon: "ri-twitter-x-line", url: "https://x.com/fxxsxl_" },
-    { name: "Galeri Peta (@fxxsxl_)", icon: "ri-earth-line", url: "https://behance.net/fxxsxl_" },
+    { name: "WebGIS (lahan.fxxsxl.cloud)", icon: "ri-earth-line", url: "https://lahan.fxxsxl.cloud/" },
     { name: "Email", icon: "ri-mail-send-line", url: "mailto:contact@fxxsxl.cloud", action: "contact" },
   ],
 };
