@@ -20,9 +20,27 @@
     statusPill: document.getElementById("statusPill"),
     statusLabel: document.getElementById("statusLabel"),
     liveClock: document.getElementById("liveClock"),
+    langToggleBtn: document.getElementById("langToggleBtn"),
+    langCode: document.getElementById("langCode"),
     shareBtn: document.getElementById("shareBtn"),
     themeToggleBtn: document.getElementById("themeToggleBtn"),
     themeIcon: document.getElementById("themeIcon"),
+    kbdHint: document.getElementById("kbdHint"),
+    projectRolePrefix: document.getElementById("projectRolePrefix"),
+    projectHighlightsHeading: document.getElementById("projectHighlightsHeading"),
+    projectStackHeading: document.getElementById("projectStackHeading"),
+    projectLiveLabel: document.getElementById("projectLiveLabel"),
+    projectRepoLabel: document.getElementById("projectRepoLabel"),
+    contactModalTitle: document.getElementById("contactModalTitle"),
+    modalEmailLabel: document.getElementById("modalEmailLabel"),
+    contactNameLabel: document.getElementById("contactNameLabel"),
+    contactEmailLabel: document.getElementById("contactEmailLabel"),
+    contactSubjectLabel: document.getElementById("contactSubjectLabel"),
+    contactMessageLabel: document.getElementById("contactMessageLabel"),
+    contactSubmitLabel: document.getElementById("contactSubmitLabel"),
+    contactName: document.getElementById("contactName"),
+    contactEmail: document.getElementById("contactEmail"),
+    contactMessage: document.getElementById("contactMessage"),
     profileAvatar: document.getElementById("profileAvatar"),
     profileName: document.getElementById("profileName"),
     verifiedBadge: document.getElementById("verifiedBadge"),
@@ -70,7 +88,94 @@
   };
 
   let activeTabId = config.tabs[0]?.id || "projects";
+  let currentLang = config.defaultLang || "id";
   let toastTimer = null;
+
+  const UI_STRINGS = {
+    id: {
+      kbdHint: "<kbd>1</kbd>–<kbd>5</kbd> pindah tab · <kbd>T</kbd> tema · <kbd>L</kbd> bahasa",
+      openWebGis: "Buka WebGIS",
+      viewDetail: "Lihat Detail",
+      rolePrefix: "Peran",
+      highlightsHeading: "Sorotan Utama",
+      stackHeading: "Teknologi",
+      liveLabel: "Lihat Peta / Demo",
+      repoLabel: "Skrip / Repo",
+      contactTitle: "Mari Berkolaborasi",
+      directEmail: "Email Langsung",
+      nameLabel: "Nama Anda",
+      namePlaceholder: "Budi Santoso",
+      emailLabel: "Email",
+      emailPlaceholder: "budi@email.com",
+      subjectLabel: "Topik / Layanan",
+      subjectPlaceholder: "Pemetaan RDTR / Analisis Spasial / Urban Planning / WebGIS",
+      messageLabel: "Pesan Singkat",
+      messagePlaceholder: "Ceritakan singkat area kajian, jenis data spasial, atau kebutuhan pemetaan Anda...",
+      submitLabel: "Kirim Pesan via Email",
+      copyCoordsTitle: "Klik untuk salin koordinat",
+      toastDark: "Mode gelap diaktifkan",
+      toastLight: "Mode terang diaktifkan",
+      toastLang: "Bahasa Indonesia diaktifkan",
+      toastShareCopied: "Tautan portofolio berhasil disalin!",
+      toastEmailCopied: (email) => `Email ${email} disalin!`,
+      toastCoordsCopied: (coords) => `Koordinat ${coords} disalin!`,
+      toastOpeningMail: "Membuka aplikasi email Anda...",
+      toastCvHint: "Atur tautan file PDF CV Anda di js/config.js (cvUrl)",
+      toastCopyFail: "Gagal menyalin ke clipboard",
+      inquirePrefix: "Diskusi Proyek: ",
+      consultTopic: "Konsultasi GIS & Urban Regional Planning",
+      mailGreeting: (name) => `Halo ${name},`,
+      mailName: "Nama",
+    },
+    en: {
+      kbdHint: "<kbd>1</kbd>–<kbd>5</kbd> switch tab · <kbd>T</kbd> theme · <kbd>L</kbd> language",
+      openWebGis: "Open WebGIS",
+      viewDetail: "View Details",
+      rolePrefix: "Role",
+      highlightsHeading: "Key Highlights",
+      stackHeading: "Tech Stack",
+      liveLabel: "Open Map / Demo",
+      repoLabel: "Scripts / Repo",
+      contactTitle: "Let's Collaborate",
+      directEmail: "Direct Email",
+      nameLabel: "Your Name",
+      namePlaceholder: "Alex Morgan",
+      emailLabel: "Email",
+      emailPlaceholder: "alex@email.com",
+      subjectLabel: "Topic / Service",
+      subjectPlaceholder: "Spatial Mapping / GIS Analysis / Urban Planning / WebGIS",
+      messageLabel: "Short Message",
+      messagePlaceholder: "Briefly describe your study area, spatial dataset, or mapping needs...",
+      submitLabel: "Send Message via Email",
+      copyCoordsTitle: "Click to copy coordinates",
+      toastDark: "Dark mode enabled",
+      toastLight: "Light mode enabled",
+      toastLang: "Switched to English",
+      toastShareCopied: "Portfolio link copied!",
+      toastEmailCopied: (email) => `Copied ${email}!`,
+      toastCoordsCopied: (coords) => `Coordinates ${coords} copied!`,
+      toastOpeningMail: "Opening your email app...",
+      toastCvHint: "Set your CV PDF link in js/config.js (cvUrl)",
+      toastCopyFail: "Failed to copy to clipboard",
+      inquirePrefix: "Project Inquiry: ",
+      consultTopic: "GIS & Urban Regional Planning Consultation",
+      mailGreeting: (name) => `Hi ${name},`,
+      mailName: "Name",
+    },
+  };
+
+  function t() {
+    return UI_STRINGS[currentLang] || UI_STRINGS.id;
+  }
+
+  function isEn() {
+    return currentLang === "en" && Boolean(config.en);
+  }
+
+  function getLocalizedProject(proj) {
+    if (!isEn() || !config.en.projects || !config.en.projects[proj.id]) return proj;
+    return { ...proj, ...config.en.projects[proj.id] };
+  }
 
   // =========================================================================
   // Utilities
@@ -109,7 +214,7 @@
       }
       showToast(successMsg);
     } catch {
-      showToast("Gagal menyalin ke clipboard");
+      showToast(t().toastCopyFail);
     }
   }
 
@@ -143,11 +248,65 @@
       const current = dom.html.getAttribute("data-theme") || "dark";
       const next = current === "dark" ? "light" : "dark";
       applyTheme(next);
-      showToast(next === "dark" ? "Mode gelap diaktifkan" : "Mode terang diaktifkan");
+      showToast(next === "dark" ? t().toastDark : t().toastLight);
     });
 
     if (config.showAmbientAura === false && dom.ambientBg) {
       dom.ambientBg.style.display = "none";
+    }
+  }
+
+  function applyStaticUiLanguage() {
+    const ui = t();
+    dom.html.setAttribute("lang", currentLang);
+    if (dom.langCode) dom.langCode.textContent = currentLang.toUpperCase();
+    if (dom.kbdHint) dom.kbdHint.innerHTML = ui.kbdHint;
+    if (dom.projectRolePrefix) dom.projectRolePrefix.textContent = ui.rolePrefix;
+    if (dom.projectHighlightsHeading) dom.projectHighlightsHeading.textContent = ui.highlightsHeading;
+    if (dom.projectStackHeading) dom.projectStackHeading.textContent = ui.stackHeading;
+    if (dom.projectLiveLabel) dom.projectLiveLabel.textContent = ui.liveLabel;
+    if (dom.projectRepoLabel) dom.projectRepoLabel.textContent = ui.repoLabel;
+    if (dom.contactModalTitle) dom.contactModalTitle.textContent = ui.contactTitle;
+    if (dom.modalEmailLabel) dom.modalEmailLabel.textContent = ui.directEmail;
+    if (dom.contactNameLabel) dom.contactNameLabel.textContent = ui.nameLabel;
+    if (dom.contactName) dom.contactName.placeholder = ui.namePlaceholder;
+    if (dom.contactEmailLabel) dom.contactEmailLabel.textContent = ui.emailLabel;
+    if (dom.contactEmail) dom.contactEmail.placeholder = ui.emailPlaceholder;
+    if (dom.contactSubjectLabel) dom.contactSubjectLabel.textContent = ui.subjectLabel;
+    if (dom.contactSubject) dom.contactSubject.placeholder = ui.subjectPlaceholder;
+    if (dom.contactMessageLabel) dom.contactMessageLabel.textContent = ui.messageLabel;
+    if (dom.contactMessage) dom.contactMessage.placeholder = ui.messagePlaceholder;
+    if (dom.contactSubmitLabel) dom.contactSubmitLabel.textContent = ui.submitLabel;
+  }
+
+  function setLanguage(lang, notify) {
+    currentLang = lang === "en" ? "en" : "id";
+    try {
+      localStorage.setItem("portfolio-lang", currentLang);
+    } catch {
+      // Ignore storage restriction
+    }
+    applyStaticUiLanguage();
+    renderProfile();
+    renderTabButtons();
+    renderActiveTabContent();
+    if (notify) showToast(t().toastLang);
+  }
+
+  function initLanguage() {
+    let saved = null;
+    try {
+      saved = localStorage.getItem("portfolio-lang");
+    } catch {
+      saved = null;
+    }
+    currentLang = saved === "en" || saved === "id" ? saved : config.defaultLang || "id";
+    applyStaticUiLanguage();
+
+    if (dom.langToggleBtn) {
+      dom.langToggleBtn.addEventListener("click", () => {
+        setLanguage(currentLang === "id" ? "en" : "id", true);
+      });
     }
   }
 
@@ -200,6 +359,15 @@
   function renderProfile() {
     const p = config.profile;
     const c = config.contact;
+    const enP = isEn() ? config.en.profile : null;
+    const enC = isEn() ? config.en.contact : null;
+
+    const locationText = enP?.location || p.location;
+    const availLabel = enP?.availabilityLabel || p.availability?.label;
+    const bioText = enP?.bio || p.bio;
+    const geoPlace = enP?.geoPlace || p.geoSignature?.place;
+    const ctaLabel = enC?.ctaLabel || c.ctaLabel || "Hubungi Saya";
+    const responseTime = enC?.responseTime || c.responseTime || "";
 
     document.title = config.siteTitle || `${p.name} — Portfolio`;
     dom.profileAvatar.src = p.avatar;
@@ -207,34 +375,52 @@
     dom.profileName.textContent = p.name;
     dom.verifiedBadge.hidden = !p.verified;
 
-    dom.profileRole.innerHTML = `${escapeHtml(p.role)} — <em>${escapeHtml(p.location)}</em>`;
+    dom.profileRole.innerHTML = `${escapeHtml(p.role)} — <em>${escapeHtml(locationText)}</em>`;
     dom.profileHandle.textContent = p.handle;
     dom.profileHandle.href = p.handleUrl;
     dom.quickEmailText.textContent = c.email;
-    dom.profileBio.textContent = p.bio;
-    dom.ctaBtnLabel.textContent = c.ctaLabel || "Hubungi Saya";
+    dom.profileBio.textContent = bioText;
+    dom.ctaBtnLabel.textContent = ctaLabel;
 
     if (p.availability && p.availability.show) {
-      dom.statusLabel.textContent = p.availability.label;
+      dom.statusLabel.textContent = availLabel;
       dom.statusPill.hidden = false;
     } else {
       dom.statusPill.hidden = true;
     }
 
-    // Metrics
-    dom.metricsRow.innerHTML = (p.highlights || [])
-      .map(
-        (m) => `
-        <div class="metric-item">
-          <span class="metric-value">${escapeHtml(m.value)}</span>
-          <span class="metric-label">${escapeHtml(m.label)}</span>
+    // Geospatial Signature (Coordinates + CRS)
+    if (p.geoSignature) {
+      const g = p.geoSignature;
+      dom.metricsRow.className = "geo-signature";
+      dom.metricsRow.innerHTML = `
+        <button type="button" class="geo-item geo-item--copy" id="copyCoordsBtn" title="${escapeHtml(t().copyCoordsTitle)} (${escapeHtml(g.coordsDecimal)})">
+          <span class="geo-icon"><i class="ri-crosshair-2-line" aria-hidden="true"></i></span>
+          <span class="geo-text">
+            <span class="geo-value">${escapeHtml(g.coordsDms)}</span>
+            <span class="geo-label">${escapeHtml(geoPlace)}</span>
+          </span>
+        </button>
+        <span class="geo-divider" aria-hidden="true"></span>
+        <div class="geo-item">
+          <span class="geo-icon geo-icon--crs"><i class="ri-compass-3-line" aria-hidden="true"></i></span>
+          <span class="geo-text">
+            <span class="geo-value">${escapeHtml(g.crsCode)}</span>
+            <span class="geo-label">${escapeHtml(g.crsDetail)}</span>
+          </span>
         </div>
-      `
-      )
-      .join("");
+      `;
+
+      const copyCoordsBtn = document.getElementById("copyCoordsBtn");
+      if (copyCoordsBtn) {
+        copyCoordsBtn.addEventListener("click", () => {
+          copyText(g.coordsDecimal, t().toastCoordsCopied(g.coordsDecimal));
+        });
+      }
+    }
 
     // Contact Modal Info
-    dom.contactResponseTime.textContent = c.responseTime || "";
+    dom.contactResponseTime.textContent = responseTime;
     dom.modalEmailValue.textContent = c.email;
     dom.modalWhatsappValue.textContent = c.whatsappLabel || c.whatsapp;
     dom.modalWhatsappLink.href = c.whatsapp;
@@ -270,13 +456,14 @@
     existingButtons.forEach((btn) => btn.remove());
 
     config.tabs.forEach((tab) => {
+      const label = (isEn() && config.en.tabs?.[tab.id]) || tab.label;
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = `tab-btn${tab.id === activeTabId ? " is-active" : ""}`;
       btn.setAttribute("role", "tab");
       btn.setAttribute("aria-selected", String(tab.id === activeTabId));
       btn.dataset.tabId = tab.id;
-      btn.innerHTML = `<i class="${escapeHtml(tab.icon)}" aria-hidden="true"></i><span>${escapeHtml(tab.label)}</span>`;
+      btn.innerHTML = `<i class="${escapeHtml(tab.icon)}" aria-hidden="true"></i><span>${escapeHtml(label)}</span>`;
       btn.addEventListener("click", () => selectTab(tab.id, true));
       dom.tabBar.appendChild(btn);
     });
@@ -340,7 +527,50 @@
   // Tab Panel Renderers
   // =========================================================================
   function renderProjectsPanel() {
-    const html = (config.projects || [])
+    const projects = (config.projects || []).map(getLocalizedProject);
+    const ui = t();
+
+    // Rich featured showcase card when displaying 1 flagship project
+    if (projects.length === 1) {
+      const proj = projects[0];
+      return `
+        <div class="featured-project panel-animate">
+          <div class="featured-project-head">
+            <div class="project-thumb project-thumb--lg" style="background: ${escapeHtml(proj.gradient)}">
+              <i class="${escapeHtml(proj.icon)}" aria-hidden="true"></i>
+            </div>
+            <div class="featured-project-meta">
+              <div class="project-top">
+                <span class="featured-title">${escapeHtml(proj.title)}</span>
+                <span class="mini-tag mini-tag--live">${escapeHtml(proj.category)}</span>
+              </div>
+              <p class="featured-sub">${escapeHtml(proj.subtitle)}</p>
+            </div>
+          </div>
+
+          <p class="featured-desc">${escapeHtml(proj.summary)}</p>
+
+          <div class="project-tags">
+            ${(proj.stack || [])
+              .map((tech) => `<span class="tech-chip">${escapeHtml(tech)}</span>`)
+              .join("")}
+          </div>
+
+          <div class="featured-actions">
+            <a href="${escapeHtml(proj.liveUrl || "#")}" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">
+              <span>${escapeHtml(ui.openWebGis)}</span>
+              <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+            </a>
+            <button type="button" class="btn-secondary btn-sm" data-project-id="${escapeHtml(proj.id)}">
+              <i class="ri-information-line" aria-hidden="true"></i>
+              <span>${escapeHtml(ui.viewDetail)}</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    const html = projects
       .map(
         (proj) => `
         <button type="button" class="project-card" data-project-id="${escapeHtml(proj.id)}">
@@ -423,15 +653,27 @@
       <path d="M5.6 19.4L15.8 9.2" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round"/>
       <path d="M11.5 13.5V9.8M11.5 13.5H15.2" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/>
     </svg>`,
-    // RTK-GNSS & KoboToolbox: Blue satellite signal pin
+    // CHCNAV (RTK-GNSS): Exact orange arched-A emblem with white map pin cutout from CHCNAV logo
     gnss: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M12 21C12 21 17.8 15.6 17.8 10.8C17.8 7.6 15.2 5 12 5C8.8 5 6.2 7.6 6.2 10.8C6.2 15.6 12 21 12 21Z" fill="#0EA5E9" fill-opacity="0.2" stroke="#0284C7" stroke-width="1.8"/>
-      <circle cx="12" cy="10.8" r="2.3" fill="#0284C7"/>
-      <path d="M7.5 3.6C9 2.6 10.4 2.2 12 2.2C13.6 2.2 15 2.6 16.5 3.6" stroke="#38BDF8" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M10.15 3.6C10.95 2.05 13.05 2.05 13.85 3.6L21.3 19.9C21.65 20.65 21.1 21.45 20.3 21.25C17.85 20.65 15.15 17.9 12 17.9C8.85 17.9 6.15 20.65 3.7 21.25C2.9 21.45 2.35 20.65 2.7 19.9L10.15 3.6Z" fill="#FF7920"/>
+      <path d="M12 6.6C9.95 6.6 8.3 8.25 8.3 10.3C8.3 12.9 12 16.95 12 16.95C12 16.95 15.7 12.9 15.7 10.3C15.7 8.25 14.05 6.6 12 6.6Z" fill="#ffffff"/>
+      <circle cx="12" cy="10.3" r="1.55" fill="#FF7920"/>
+    </svg>`,
+    // DJI (Drone Mapping UAV): Iconic italicized geometric "dji" wordmark
+    drone: `<svg viewBox="0 0 32 20" fill="none" aria-hidden="true" style="width: 1.45rem; height: 1.05rem;">
+      <!-- d -->
+      <path d="M12.3 3.2H15.6L13.1 14.3C12.9 15.2 12.1 15.8 11.1 15.8H3.8C2.1 15.8 1.2 14.5 1.6 12.8L2.5 8.8C2.9 7.1 4.4 6 6.2 6H11.7L12.3 3.2ZM6.3 8.8C5.7 8.8 5.3 9.2 5.1 9.8L4.6 12.1C4.5 12.7 4.8 13.1 5.4 13.1H10.1L11 8.8H6.3Z" fill="currentColor"/>
+      <!-- j -->
+      <path d="M18.1 6H21.4L19.1 16.4C18.7 18.2 17.3 19.2 15.3 19.2H11.4L12.1 16.4H14.9C15.5 16.4 15.9 16 16.1 15.3L18.1 6Z" fill="currentColor"/>
+      <!-- i -->
+      <path d="M24.2 6H27.5L25.4 15.8H22.1L24.2 6Z" fill="currentColor"/>
     </svg>`,
   };
 
   function renderSkillIcon(item) {
+    if (item.image) {
+      return `<span class="skill-icon-box"><img src="${escapeHtml(item.image)}" alt="" loading="lazy" /></span>`;
+    }
     if (item.brand && BRAND_ICONS[item.brand]) {
       return `<span class="skill-icon-box">${BRAND_ICONS[item.brand]}</span>`;
     }
@@ -444,28 +686,31 @@
 
   function renderSkillsPanel() {
     const html = (config.skills || [])
-      .map(
-        (group) => `
+      .map((group, gIdx) => {
+        const enGroup = isEn() ? config.en.skills?.[gIdx] : null;
+        const groupTitle = enGroup?.group || group.group;
+        return `
         <div class="skill-group">
           <div class="skill-group-head">
             <i class="${escapeHtml(group.icon)}" aria-hidden="true"></i>
-            <span>${escapeHtml(group.group)}</span>
+            <span>${escapeHtml(groupTitle)}</span>
           </div>
           <div class="skill-pills">
             ${(group.items || [])
-              .map(
-                (item) => `
+              .map((item, iIdx) => {
+                const itemName = enGroup?.items?.[iIdx] || item.name;
+                return `
                 <span class="skill-pill">
                   ${renderSkillIcon(item)}
-                  <span>${escapeHtml(item.name)}</span>
+                  <span>${escapeHtml(itemName)}</span>
                 </span>
-              `
-              )
+              `;
+              })
               .join("")}
           </div>
         </div>
-      `
-      )
+      `;
+      })
       .join("");
 
     return `<div class="skills-groups panel-animate">${html}</div>`;
@@ -473,20 +718,31 @@
 
   function renderExperiencePanel() {
     const html = (config.experience || [])
-      .map(
-        (exp) => `
-        <div class="timeline-item${exp.current ? " is-current" : ""}">
+      .map((exp, idx) => {
+        const enExp = isEn() ? config.en.experience?.[idx] : null;
+        const data = enExp ? { ...exp, ...enExp } : exp;
+        return `
+        <div class="timeline-item${data.current ? " is-current" : ""}">
           <span class="timeline-dot" aria-hidden="true"></span>
-          <div class="timeline-head">
-            <h3 class="timeline-role">${escapeHtml(exp.role)}</h3>
-            <span class="timeline-period">${escapeHtml(exp.period)}</span>
+          <div class="timeline-top">
+            ${
+              data.logo
+                ? `<div class="timeline-logo"><img src="${escapeHtml(data.logo)}" alt="Logo instansi" loading="lazy" /></div>`
+                : ""
+            }
+            <div class="timeline-main">
+              <div class="timeline-head">
+                <h3 class="timeline-role">${escapeHtml(data.role)}</h3>
+                <span class="timeline-period">${escapeHtml(data.period)}</span>
+              </div>
+              <p class="timeline-company">${escapeHtml(data.company)}</p>
+              ${data.location ? `<p class="timeline-loc"><i class="ri-map-pin-line" aria-hidden="true"></i><span>${escapeHtml(data.location)}</span></p>` : ""}
+            </div>
           </div>
-          <p class="timeline-company">${escapeHtml(exp.company)}</p>
-          ${exp.location ? `<p class="timeline-loc"><i class="ri-map-pin-line" aria-hidden="true"></i><span>${escapeHtml(exp.location)}</span></p>` : ""}
-          <p class="timeline-desc">${escapeHtml(exp.description)}</p>
+          <p class="timeline-desc">${escapeHtml(data.description)}</p>
         </div>
-      `
-      )
+      `;
+      })
       .join("");
 
     return `<div class="timeline panel-animate">${html}</div>`;
@@ -494,28 +750,30 @@
 
   function renderServicesPanel() {
     const html = (config.services || [])
-      .map(
-        (srv) => `
-        <button type="button" class="service-card" data-inquire-service="${escapeHtml(srv.title)}">
+      .map((srv, idx) => {
+        const enSrv = isEn() ? config.en.services?.[idx] : null;
+        const data = enSrv ? { ...srv, ...enSrv } : srv;
+        return `
+        <button type="button" class="service-card" data-inquire-service="${escapeHtml(data.title)}">
           <div class="service-icon">
-            <i class="${escapeHtml(srv.icon)}" aria-hidden="true"></i>
+            <i class="${escapeHtml(data.icon)}" aria-hidden="true"></i>
           </div>
           <div class="service-body">
             <div class="service-top">
-              <span class="service-title">${escapeHtml(srv.title)}</span>
-              ${srv.badge ? `<span class="mini-tag">${escapeHtml(srv.badge)}</span>` : ""}
+              <span class="service-title">${escapeHtml(data.title)}</span>
+              ${data.badge ? `<span class="mini-tag">${escapeHtml(data.badge)}</span>` : ""}
             </div>
-            <p class="service-desc">${escapeHtml(srv.description)}</p>
+            <p class="service-desc">${escapeHtml(data.description)}</p>
             <div class="project-tags">
-              ${(srv.deliverables || [])
+              ${(data.deliverables || [])
                 .map((d) => `<span class="tech-chip">${escapeHtml(d)}</span>`)
                 .join("")}
             </div>
           </div>
           <i class="ri-arrow-right-up-line arrow-icon" aria-hidden="true"></i>
         </button>
-      `
-      )
+      `;
+      })
       .join("");
 
     return `<div class="item-stack panel-animate">${html}</div>`;
@@ -523,26 +781,28 @@
 
   function renderLinksPanel() {
     const html = (config.links || [])
-      .map((item) => {
-        const isAction = item.action === "contact" || item.action === "cv";
+      .map((item, idx) => {
+        const enLink = isEn() ? config.en.links?.[idx] : null;
+        const data = enLink ? { ...item, ...enLink } : item;
+        const isAction = data.action === "contact" || data.action === "cv";
         if (isAction) {
           return `
-            <button type="button" class="link-row" data-link-action="${escapeHtml(item.action)}">
-              <span class="link-icon"><i class="${escapeHtml(item.icon)}" aria-hidden="true"></i></span>
+            <button type="button" class="link-row" data-link-action="${escapeHtml(data.action)}">
+              <span class="link-icon"><i class="${escapeHtml(data.icon)}" aria-hidden="true"></i></span>
               <span class="link-text">
-                <span class="link-title">${escapeHtml(item.title)}</span>
-                <span class="link-sub">${escapeHtml(item.subtitle || "")}</span>
+                <span class="link-title">${escapeHtml(data.title)}</span>
+                <span class="link-sub">${escapeHtml(data.subtitle || "")}</span>
               </span>
               <i class="ri-arrow-right-up-line arrow-icon" aria-hidden="true"></i>
             </button>
           `;
         }
         return `
-          <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="link-row">
-            <span class="link-icon"><i class="${escapeHtml(item.icon)}" aria-hidden="true"></i></span>
+          <a href="${escapeHtml(data.url)}" target="_blank" rel="noopener noreferrer" class="link-row">
+            <span class="link-icon"><i class="${escapeHtml(data.icon)}" aria-hidden="true"></i></span>
             <span class="link-text">
-              <span class="link-title">${escapeHtml(item.title)}</span>
-              <span class="link-sub">${escapeHtml(item.subtitle || "")}</span>
+              <span class="link-title">${escapeHtml(data.title)}</span>
+              <span class="link-sub">${escapeHtml(data.subtitle || "")}</span>
             </span>
             <i class="ri-arrow-right-up-line arrow-icon" aria-hidden="true"></i>
           </a>
@@ -584,8 +844,9 @@
   // Modals: Project Detail & Contact
   // =========================================================================
   function openProjectModal(projectId) {
-    const proj = (config.projects || []).find((p) => p.id === projectId);
-    if (!proj) return;
+    const raw = (config.projects || []).find((p) => p.id === projectId);
+    if (!raw) return;
+    const proj = getLocalizedProject(raw);
 
     dom.projectModalBanner.style.background = proj.gradient;
     dom.projectModalIcon.innerHTML = `<i class="${escapeHtml(proj.icon)}" aria-hidden="true"></i>`;
@@ -615,7 +876,7 @@
 
   function openContactModal(prefillSubject) {
     if (prefillSubject && dom.contactSubject) {
-      dom.contactSubject.value = `Diskusi Proyek: ${prefillSubject}`;
+      dom.contactSubject.value = `${t().inquirePrefix}${prefillSubject}`;
     }
     dom.contactModal.hidden = false;
     document.body.style.overflow = "hidden";
@@ -646,16 +907,16 @@
           // User cancelled or unsupported
         }
       }
-      copyText(shareUrl, "Tautan portofolio berhasil disalin!");
+      copyText(shareUrl, t().toastShareCopied);
     });
 
     // Quick copy email
     dom.quickCopyEmailBtn.addEventListener("click", () => {
-      copyText(config.contact.email, `Email ${config.contact.email} disalin!`);
+      copyText(config.contact.email, t().toastEmailCopied(config.contact.email));
     });
 
     dom.modalCopyEmailBtn.addEventListener("click", () => {
-      copyText(config.contact.email, `Email ${config.contact.email} disalin!`);
+      copyText(config.contact.email, t().toastEmailCopied(config.contact.email));
     });
 
     // Open Contact Modal
@@ -686,12 +947,12 @@
       if (actionBtn) {
         const action = actionBtn.dataset.linkAction;
         if (action === "contact") {
-          openContactModal("Konsultasi GIS & Urban Regional Planning");
+          openContactModal(t().consultTopic);
         } else if (action === "cv") {
           if (config.contact.cvUrl && !config.contact.cvUrl.startsWith("#")) {
             window.open(config.contact.cvUrl, "_blank", "noopener,noreferrer");
           } else {
-            showToast("Atur tautan file PDF CV Anda di js/config.js (cvUrl)");
+            showToast(t().toastCvHint);
           }
         }
       }
@@ -737,16 +998,16 @@
       const subject = dom.contactSubject.value.trim();
       const message = document.getElementById("contactMessage").value.trim();
 
-      const mailtoBody = `Halo ${config.profile.name},\n\nNama: ${name}\nEmail: ${email}\n\n${message}`;
+      const mailtoBody = `${t().mailGreeting(config.profile.name)}\n\n${t().mailName}: ${name}\nEmail: ${email}\n\n${message}`;
       const mailtoHref = `mailto:${encodeURIComponent(config.contact.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailtoBody)}`;
 
       window.location.href = mailtoHref;
-      showToast("Membuka aplikasi email Anda...");
+      showToast(t().toastOpeningMail);
       dom.contactForm.reset();
       closeAllModals();
     });
 
-    // Keyboard shortcuts: 1-5 switches tabs, T toggles theme, Esc closes modal
+    // Keyboard shortcuts: 1-5 switches tabs, T toggles theme, L switches language, Esc closes modal
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeAllModals();
@@ -766,6 +1027,8 @@
         }
       } else if (e.key.toLowerCase() === "t") {
         dom.themeToggleBtn.click();
+      } else if (e.key.toLowerCase() === "l" && dom.langToggleBtn) {
+        dom.langToggleBtn.click();
       }
     });
   }
@@ -774,6 +1037,7 @@
   // Boot
   // =========================================================================
   initTheme();
+  initLanguage();
   renderProfile();
   renderTabButtons();
   renderActiveTabContent();

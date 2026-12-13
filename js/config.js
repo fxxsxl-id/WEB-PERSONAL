@@ -11,6 +11,7 @@ window.PORTFOLIO_CONFIG = {
   // Pengaturan Umum & SEO
   siteTitle: "Muhammad Paisal — GIS Analyst & Urban Regional Planning",
   defaultTheme: "dark", // "dark" | "light"
+  defaultLang: "id", // "id" | "en"
   showAmbientAura: true,
   enableSpotlight: true,
 
@@ -32,11 +33,13 @@ window.PORTFOLIO_CONFIG = {
     timezone: "Asia/Makassar", // Ubah ke "Asia/Jakarta" (WIB) jika diperlukan
     timezoneLabel: "WITA",
     bio: "Mengintegrasikan analisis geospasial, penginderaan jauh, dan perencanaan wilayah & kota untuk menghasilkan peta tematik, kajian tata ruang (RDTR/RTRW), serta rekomendasi pembangunan berkelanjutan.",
-    highlights: [
-      { value: "4+", label: "Tahun Pengalaman" },
-      { value: "50+", label: "Peta & Kajian" },
-      { value: "100%", label: "Presisi Spasial" },
-    ],
+    geoSignature: {
+      coordsDms: "0°30'08\"S 117°09'13\"E",
+      coordsDecimal: "-0.5021, 117.1536",
+      place: "Samarinda, Kaltim",
+      crsCode: "EPSG:4326",
+      crsDetail: "WGS 84 · UTM 50S",
+    },
   },
 
   // Informasi Kontak Cepat
@@ -45,20 +48,20 @@ window.PORTFOLIO_CONFIG = {
     whatsapp: "https://wa.me/6281234567890",
     whatsappLabel: "+62 812-3456-7890",
     cvUrl: "#cv-download",
-    ctaLabel: "Diskusi Proyek",
+    ctaLabel: "Diskusi",
     responseTime: "Biasanya membalas dalam < 24 jam",
   },
 
   // Daftar Tab (Urutan & Ikon RemixIcon)
   tabs: [
-    { id: "projects", label: "Proyek", icon: "ri-map-2-line" },
     { id: "skills", label: "Keahlian", icon: "ri-earth-line" },
     { id: "experience", label: "Pengalaman", icon: "ri-briefcase-4-line" },
+    { id: "projects", label: "Proyek", icon: "ri-map-2-line" },
     { id: "services", label: "Layanan", icon: "ri-compass-3-line" },
     { id: "links", label: "Tautan", icon: "ri-links-line" },
   ],
 
-  // TAB 1: Proyek GIS & Urban Regional Planning Pilihan
+  // TAB 1: Proyek Pilihan
   projects: [
     {
       id: "webgis-pengadaan-tanah-ikn",
@@ -82,94 +85,6 @@ window.PORTFOLIO_CONFIG = {
       repoUrl: "https://github.com/fxxsxl-id",
       featured: true,
     },
-    {
-      id: "rdtr-zonasi-tata-ruang",
-      title: "Penyusunan Peta RDTR & Zonasi Tata Ruang",
-      subtitle: "Pola Ruang, Struktur Ruang & Standar Geodatabase BIG",
-      year: "2026",
-      category: "Urban Planning",
-      role: "GIS Analyst & Urban Planner",
-      icon: "ri-building-2-line",
-      accent: "#6366f1",
-      gradient: "linear-gradient(135deg, #4338ca 0%, #6366f1 55%, #38bdf8 100%)",
-      summary:
-        "Penyusunan peta dasar skala 1:5.000, analisis pola ruang, struktur ruang, serta peraturan zonasi wilayah perkotaan sesuai pedoman teknis ATR/BPN dan kaidah kartografi BIG.",
-      highlights: [
-        "Validasi topologi penuh (zero overlap/gap) dan struktur atribut sesuai standar BIG",
-        "Sinkronisasi batas administrasi, jaringan jalan, dan peruntukan lahan kawasan",
-        "Menghasilkan album peta cetak HD serta geodatabase siap integrasi OSS-RBA",
-      ],
-      stack: ["QGIS", "ArcGIS Pro", "Geodatabase BIG", "RDTR"],
-      liveUrl: "https://example.com",
-      repoUrl: "https://github.com/fxxsxl-id",
-      featured: true,
-    },
-    {
-      id: "urban-sprawl-lulc",
-      title: "Analisis Urban Sprawl & Tutupan Lahan",
-      subtitle: "Pemantauan Ekspansi Perkotaan Sentinel-2 di GEE",
-      year: "2026",
-      category: "Remote Sensing",
-      role: "Lead GIS & Remote Sensing Analyst",
-      icon: "ri-radar-line",
-      accent: "#10b981",
-      gradient: "linear-gradient(135deg, #047857 0%, #10b981 55%, #2dd4bf 100%)",
-      summary:
-        "Pemetaan dinamika pertumbuhan kawasan terbangun dan alih fungsi lahan pertanian periode 2016–2026 menggunakan Random Forest di Google Earth Engine untuk evaluasi arah perkembangan kota.",
-      highlights: [
-        "Mencapai Overall Accuracy 91,4% (Kappa 0,88) dengan validasi sampel lapangan",
-        "Otomasi cloud-masking & ekstraksi indeks perkotaan/vegetasi (NDBI, NDVI, NDWI)",
-        "Menghasilkan matriks transisi lahan dan proyeksi koridor pertumbuhan perkotaan",
-      ],
-      stack: ["Google Earth Engine", "Sentinel-2", "QGIS", "Python"],
-      liveUrl: "https://example.com",
-      repoUrl: "https://github.com/fxxsxl-id",
-      featured: true,
-    },
-    {
-      id: "skl-risiko-banjir",
-      title: "Analisis SKL & Pemetaan Risiko Banjir",
-      subtitle: "Satuan Kemampuan Lahan, DEMNAS & Multi-Kriteria (AHP)",
-      year: "2025",
-      category: "Spatial Modeling",
-      role: "GIS & Regional Planning Analyst",
-      icon: "ri-water-flash-line",
-      accent: "#0ea5e9",
-      gradient: "linear-gradient(135deg, #0369a1 0%, #0ea5e9 55%, #22d3ee 100%)",
-      summary:
-        "Evaluasi kemampuan lahan (SKL Morfologi, Drainase, Bencana) dan identifikasi zona rawan banjir berbasis DEMNAS, curah hujan, serta geologi untuk rekomendasi arahan pemanfaatan ruang.",
-      highlights: [
-        "Deliniasi otomatis DAS, kemiringan lereng, dan jaringan drainase dari DEMNAS",
-        "Pembobotan 6 parameter fisik berbasis AHP untuk kelas kemampuan & kerawanan lahan",
-        "Menyediakan rekomendasi zona lindung, budidaya, dan jalur mitigasi per kecamatan",
-      ],
-      stack: ["ArcGIS Pro", "DEMNAS", "AHP Overlay", "Analisis SKL"],
-      liveUrl: "https://example.com",
-      repoUrl: "https://github.com/fxxsxl-id",
-      featured: false,
-    },
-    {
-      id: "site-selection-wilayah",
-      title: "Analisis Aksesibilitas & Site Selection",
-      subtitle: "Network Analysis, Isochrone & Jangkauan Fasilitas Wilayah",
-      year: "2024",
-      category: "Regional Planning",
-      role: "Urban & Geospatial Analyst",
-      icon: "ri-map-pin-range-line",
-      accent: "#f59e0b",
-      gradient: "linear-gradient(135deg, #b45309 0%, #f59e0b 55%, #fbbf24 100%)",
-      summary:
-        "Evaluasi keterjangkauan fasilitas kesehatan, pendidikan, dan transportasi publik serta penentuan lokasi optimal pengembangan kawasan baru berbasis jaringan jalan dan kepadatan penduduk.",
-      highlights: [
-        "Pemodelan area layanan isochrone 5, 10, dan 15 menit pada jaringan jalan eksisting",
-        "Identifikasi area underserved (blank spot layanan) di tingkat kelurahan/desa",
-        "Skoring komparatif 12 kandidat tapak untuk mendukung keputusan perencanaan wilayah",
-      ],
-      stack: ["ArcGIS Pro", "Network Analyst", "GeoPandas", "OSM"],
-      liveUrl: "https://example.com",
-      repoUrl: "https://github.com/fxxsxl-id",
-      featured: false,
-    },
   ],
 
   // TAB 2: Keahlian GIS & Perencanaan Wilayah/Kota (Dengan Ikon Aplikasi)
@@ -179,10 +94,11 @@ window.PORTFOLIO_CONFIG = {
       icon: "ri-map-pin-2-line",
       items: [
         { name: "QGIS", brand: "qgis" },
-        { name: "ArcGIS Pro / ArcMap", brand: "arcgis" },
+        { name: "ArcGIS Pro / ArcMap", image: "assets/icons/arcgis-pro.png" },
         { name: "Google Earth Engine", brand: "gee" },
         { name: "Agisoft Metashape (UAV)", brand: "agisoft" },
-        { name: "AutoCAD Map", brand: "autocad" },
+        { name: "RTK-GNSS & KoboToolbox", brand: "gnss" },
+        { name: "Drone Mapping (UAV)", brand: "drone" },
       ],
     },
     {
@@ -196,16 +112,6 @@ window.PORTFOLIO_CONFIG = {
         { name: "Site Planning & Evaluasi Kawasan", icon: "ri-compasses-2-line", color: "#ec4899" },
       ],
     },
-    {
-      group: "Spatial Data, WebGIS & Survei",
-      icon: "ri-compass-discover-line",
-      items: [
-        { name: "Python (GeoPandas / ArcPy)", brand: "python" },
-        { name: "PostgreSQL / PostGIS", brand: "postgis" },
-        { name: "Leaflet / Mapbox GL", brand: "leaflet" },
-        { name: "RTK-GNSS & KoboToolbox", brand: "gnss" },
-      ],
-    },
   ],
 
   // TAB 3: Pengalaman Kerja (Sesuai LinkedIn)
@@ -215,6 +121,7 @@ window.PORTFOLIO_CONFIG = {
       company: "Balai Penataan Bangunan, Prasarana dan Kawasan Kalimantan Timur",
       location: "Samarinda, Kalimantan Timur · Kontrak",
       period: "Jan 2026 — Sekarang",
+      logo: "assets/icons/logo-pu.jpg",
       current: true,
       description:
         "Mendukung pemetaan spasial dan pengelolaan data Geographic Information Systems (GIS) untuk kegiatan penataan bangunan, prasarana, serta pengembangan kawasan di Kalimantan Timur.",
@@ -224,6 +131,7 @@ window.PORTFOLIO_CONFIG = {
       company: "Balai Prasarana Permukiman Wilayah Kalimantan Timur",
       location: "Samarinda, Kalimantan Timur · Kontrak",
       period: "Nov 2022 — Des 2025",
+      logo: "assets/icons/logo-pu.jpg",
       current: false,
       description:
         "Menyusun peta tematik, basis data geospasial (GIS), dan analisis spasial prasarana permukiman wilayah selama 3 tahun 2 bulan untuk mendukung perencanaan dan evaluasi infrastruktur permukiman.",
@@ -233,6 +141,7 @@ window.PORTFOLIO_CONFIG = {
       company: "BWS Kalimantan V Dirjen SDA Kementerian PUPR",
       location: "Tarakan, Kalimantan Utara · Kontrak",
       period: "Apr 2022 — Jul 2022",
+      logo: "assets/icons/logo-pu.jpg",
       current: false,
       description:
         "Bekerja dalam Program Percepatan Pembangunan Tata Guna Air Irigasi (P3-TGAI) Tahun Anggaran 2022, mendampingi perencanaan teknis lapangan dan pemberdayaan masyarakat tani.",
@@ -320,4 +229,141 @@ window.PORTFOLIO_CONFIG = {
     { name: "WebGIS (lahan.fxxsxl.cloud)", icon: "ri-earth-line", url: "https://lahan.fxxsxl.cloud/" },
     { name: "Email", icon: "ri-mail-send-line", url: "mailto:contact@fxxsxl.cloud", action: "contact" },
   ],
+
+  // Terjemahan Bahasa Inggris (English Version)
+  en: {
+    profile: {
+      location: "Samarinda, East Kalimantan",
+      availabilityLabel: "Available for GIS & Spatial Planning",
+      bio: "Integrating geospatial analysis, remote sensing, and urban & regional planning to deliver thematic maps, spatial zoning studies (RDTR/RTRW), and sustainable development insights.",
+      geoPlace: "Samarinda, East Kalimantan",
+    },
+    contact: {
+      ctaLabel: "Let's Talk",
+      responseTime: "Typically replies within < 24 hours",
+    },
+    tabs: {
+      skills: "Skills",
+      experience: "Experience",
+      projects: "Projects",
+      services: "Services",
+      links: "Links",
+    },
+    projects: {
+      "webgis-pengadaan-tanah-ikn": {
+        title: "BPBPK East Kalimantan Land Acquisition WebGIS",
+        subtitle: "Land Parcels, Boundary Markers & BMN Assets Portal — IKN",
+        category: "WebGIS · Live",
+        role: "GIS Analyst & WebGIS Developer",
+        summary:
+          "Interactive Ministry of Public Works (BPBPK East Kalimantan) WebGIS portal for monitoring land acquisition in IKN/Sepaku (KIPP 1A, SubWP 1B, IPA, Transmission, IPAL & TPST), boundary markers, and state asset signage (Plang BMN) synced in real time via Google Sheets.",
+        highlights: [
+          "Manages 1,264 spatial features synced from Google Sheets (759 land parcels, 426 boundary markers, & 82 BMN signs)",
+          "Includes NIS/owner/coordinate search, live layer symbology editor, area/distance measurement, & GeoJSON export",
+          "Supports 5 basemaps, Spatial Zoning overlay, client-side GeoJSON/KML/CSV/WMS upload, & 3D Cadastre perspective",
+        ],
+      },
+    },
+    skills: [
+      {
+        group: "GIS & Remote Sensing",
+        items: [
+          "QGIS",
+          "ArcGIS Pro / ArcMap",
+          "Google Earth Engine",
+          "Agisoft Metashape (UAV)",
+          "RTK-GNSS & KoboToolbox",
+          "Drone Mapping (UAV)",
+        ],
+      },
+      {
+        group: "Urban & Regional Planning",
+        items: [
+          "RDTR / RTRW & Spatial Zoning",
+          "Land Capability (SKL) & Suitability",
+          "Cartography (BIG Standards)",
+          "Urban Sprawl & Spatial Demographics",
+          "Site Planning & Area Evaluation",
+        ],
+      },
+    ],
+    experience: [
+      {
+        role: "Mapping Support Specialist",
+        company: "Balai Penataan Bangunan, Prasarana dan Kawasan Kalimantan Timur",
+        location: "Samarinda, East Kalimantan · Contract",
+        period: "Jan 2026 — Present",
+        description:
+          "Supporting spatial mapping and Geographic Information Systems (GIS) data management for building arrangement, infrastructure, and regional area development across East Kalimantan.",
+      },
+      {
+        role: "Mapping Consultant",
+        company: "Balai Prasarana Permukiman Wilayah Kalimantan Timur",
+        location: "Samarinda, East Kalimantan · Contract",
+        period: "Nov 2022 — Dec 2025",
+        description:
+          "Produced thematic maps, geospatial databases (GIS), and settlement infrastructure spatial analysis over 3 years and 2 months to support regional infrastructure planning and evaluation.",
+      },
+      {
+        role: "Community Facilitator (TPM)",
+        company: "BWS Kalimantan V Dirjen SDA — Ministry of Public Works",
+        location: "Tarakan, North Kalimantan · Contract",
+        period: "Apr 2022 — Jul 2022",
+        description:
+          "Worked on the 2022 Irrigation Water Management Acceleration Program (P3-TGAI), supporting field technical planning and local farming community empowerment.",
+      },
+    ],
+    services: [
+      {
+        title: "Spatial Planning Mapping (RDTR / RTRW) & Cartography",
+        badge: "Most Popular",
+        description:
+          "Base mapping, land-use patterns, spatial structure, and high-resolution map albums compliant with BIG & ATR/BPN standards.",
+        deliverables: ["HD Map Album", "BIG Geodatabase", "Clean Topology"],
+      },
+      {
+        title: "Spatial Analysis, SKL & Remote Sensing",
+        badge: "Spatial Analysis",
+        description:
+          "Land Capability Units (SKL), urban sprawl monitoring, land cover change (LULC), and hazard risk modeling.",
+        deliverables: ["Sentinel / DEMNAS", "AHP & SKL Model", "Analysis Report"],
+      },
+      {
+        title: "Regional Studies, Site Selection & Accessibility",
+        badge: "Urban Planning",
+        description:
+          "Site suitability analysis, public facility service-area modeling (isochrone), and regional development recommendations.",
+        deliverables: ["Network Analysis", "Suitability Map", "Recommendations"],
+      },
+      {
+        title: "Interactive Spatial Planning WebGIS Dashboard",
+        badge: "WebGIS",
+        description:
+          "Publishing spatial plans and regional assets into an interactive web map with zoning lookup and area statistics.",
+        deliverables: ["Leaflet / Mapbox", "PostGIS", "Responsive"],
+      },
+    ],
+    links: [
+      {
+        title: "BPBPK East Kalimantan Land Acquisition WebGIS",
+        subtitle: "Interactive land parcel, boundary marker, & BMN portal (lahan.fxxsxl.cloud)",
+      },
+      {
+        title: "View & Download Curriculum Vitae (CV)",
+        subtitle: "Summary of GIS, urban & regional planning experience, & certifications",
+      },
+      {
+        title: "Map Gallery & Spatial Planning Portfolio",
+        subtitle: "Collection of RDTR maps, urban planning infographics, & spatial case studies",
+      },
+      {
+        title: "Google Earth Engine & Python GIS Scripts",
+        subtitle: "Repositories for urban sprawl analysis, QGIS automation, & GeoPandas",
+      },
+      {
+        title: "GIS & Spatial Planning Consultation",
+        subtitle: "Discuss your mapping, urban planning studies, or WebGIS needs",
+      },
+    ],
+  },
 };

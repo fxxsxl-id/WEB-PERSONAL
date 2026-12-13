@@ -82,6 +82,10 @@
           </div>
 
           <div class="topbar-actions">
+            <button type="button" class="icon-btn lang-btn" id="langToggleBtn" aria-label="Ganti bahasa Indonesia atau Inggris" title="Bahasa: ID / EN (L)">
+              <i class="ri-translate-2" aria-hidden="true"></i>
+              <span id="langCode">ID</span>
+            </button>
             <button type="button" class="icon-btn" id="shareBtn" aria-label="Salin tautan portofolio" title="Salin tautan">
               <i class="ri-share-forward-line" aria-hidden="true"></i>
             </button>
@@ -129,7 +133,7 @@
             <div class="metrics-row" id="metricsRow"></div>
             <button type="button" class="cta-btn" id="openContactBtn">
               <i class="ri-send-plane-fill" aria-hidden="true"></i>
-              <span id="ctaBtnLabel">Diskusi Proyek</span>
+              <span id="ctaBtnLabel">Diskusi</span>
             </button>
           </div>
         </section>
@@ -158,8 +162,8 @@
         <footer class="card-footer">
           <nav class="social-dock" id="socialDock" aria-label="Tautan media sosial"></nav>
           <div class="footer-meta">
-            <span class="kbd-hint" aria-hidden="true">
-              <kbd>1</kbd>–<kbd>5</kbd> pindah tab · <kbd>T</kbd> tema
+            <span class="kbd-hint" id="kbdHint" aria-hidden="true">
+              <kbd>1</kbd>–<kbd>5</kbd> pindah tab · <kbd>T</kbd> tema · <kbd>L</kbd> bahasa
             </span>
             <span class="copyright-text" id="footerCopyright"></span>
           </div>
@@ -192,29 +196,29 @@
 
         <div class="project-role-bar">
           <i class="ri-user-star-line" aria-hidden="true"></i>
-          <span>Peran: <strong id="projectModalRole"></strong></span>
+          <span><span id="projectRolePrefix">Peran</span>: <strong id="projectModalRole"></strong></span>
         </div>
 
         <p class="modal-desc" id="projectModalSummary"></p>
 
         <div class="modal-section">
-          <h3 class="modal-section-title">Sorotan Utama</h3>
+          <h3 class="modal-section-title" id="projectHighlightsHeading">Sorotan Utama</h3>
           <ul class="highlight-list" id="projectModalHighlights"></ul>
         </div>
 
         <div class="modal-section">
-          <h3 class="modal-section-title">Teknologi</h3>
+          <h3 class="modal-section-title" id="projectStackHeading">Teknologi</h3>
           <div class="stack-pills" id="projectModalStack"></div>
         </div>
 
         <div class="modal-actions">
           <a href="#" target="_blank" rel="noopener noreferrer" class="btn-primary" id="projectModalLive">
-            <span>Lihat Peta / Demo</span>
+            <span id="projectLiveLabel">Lihat Peta / Demo</span>
             <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
           </a>
           <a href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary" id="projectModalRepo">
             <i class="ri-github-line" aria-hidden="true"></i>
-            <span>Skrip / Repo</span>
+            <span id="projectRepoLabel">Skrip / Repo</span>
           </a>
         </div>
       </div>
@@ -243,7 +247,7 @@
           <button type="button" class="quick-contact-card" id="modalCopyEmailBtn">
             <i class="ri-mail-line" aria-hidden="true"></i>
             <div class="quick-contact-text">
-              <span class="quick-contact-label">Email Langsung</span>
+              <span class="quick-contact-label" id="modalEmailLabel">Email Langsung</span>
               <strong id="modalEmailValue">contact@fxxsxl.cloud</strong>
             </div>
             <i class="ri-file-copy-line quick-contact-end" aria-hidden="true"></i>
@@ -262,28 +266,28 @@
         <form class="contact-form" id="contactForm" novalidate>
           <div class="form-row">
             <label class="form-field">
-              <span>Nama Anda</span>
+              <span id="contactNameLabel">Nama Anda</span>
               <input type="text" name="name" id="contactName" placeholder="Budi Santoso" required />
             </label>
             <label class="form-field">
-              <span>Email</span>
+              <span id="contactEmailLabel">Email</span>
               <input type="email" name="email" id="contactEmail" placeholder="budi@email.com" required />
             </label>
           </div>
 
           <label class="form-field">
-            <span>Topik / Layanan</span>
+            <span id="contactSubjectLabel">Topik / Layanan</span>
             <input type="text" name="subject" id="contactSubject" placeholder="Pemetaan RDTR / Analisis Spasial / Urban Planning / WebGIS" required />
           </label>
 
           <label class="form-field">
-            <span>Pesan Singkat</span>
+            <span id="contactMessageLabel">Pesan Singkat</span>
             <textarea name="message" id="contactMessage" rows="3" placeholder="Ceritakan singkat area kajian, jenis data spasial, atau kebutuhan pemetaan Anda..." required></textarea>
           </label>
 
           <button type="submit" class="btn-primary btn-full">
             <i class="ri-send-plane-fill" aria-hidden="true"></i>
-            <span>Kirim Pesan via Email</span>
+            <span id="contactSubmitLabel">Kirim Pesan via Email</span>
           </button>
         </form>
       </div>
