@@ -230,7 +230,7 @@
       metaTheme.setAttribute("content", theme === "dark" ? "#0d1117" : "#eef2f6");
     }
     try {
-      localStorage.setItem("portfolio-theme", theme);
+      localStorage.setItem("portfolio-theme-v2", theme);
     } catch {
       // Ignore storage restriction
     }
@@ -239,11 +239,11 @@
   function initTheme() {
     let saved = null;
     try {
-      saved = localStorage.getItem("portfolio-theme");
+      saved = localStorage.getItem("portfolio-theme-v2");
     } catch {
       saved = null;
     }
-    applyTheme(saved || config.defaultTheme || "dark");
+    applyTheme(saved || config.defaultTheme || "light");
 
     dom.themeToggleBtn.addEventListener("click", () => {
       const current = dom.html.getAttribute("data-theme") || "dark";
@@ -574,8 +574,9 @@
     }
 
     const html = projects
-      .map(
-        (proj) => `
+      .map((proj) => {
+        const isLive = String(proj.category || "").toLowerCase().includes("live");
+        return `
         <button type="button" class="project-card" data-project-id="${escapeHtml(proj.id)}">
           <div class="project-thumb" style="background: ${escapeHtml(proj.gradient)}">
             <i class="${escapeHtml(proj.icon)}" aria-hidden="true"></i>
@@ -583,20 +584,20 @@
           <div class="project-body">
             <div class="project-top">
               <span class="project-title">${escapeHtml(proj.title)}</span>
-              <span class="mini-tag">${escapeHtml(proj.category)}</span>
+              <span class="mini-tag${isLive ? " mini-tag--live" : ""}">${escapeHtml(proj.category)}</span>
             </div>
             <p class="project-sub">${escapeHtml(proj.subtitle)}</p>
             <div class="project-tags">
               ${(proj.stack || [])
-                .slice(0, 3)
+                .slice(0, 4)
                 .map((tech) => `<span class="tech-chip">${escapeHtml(tech)}</span>`)
                 .join("")}
             </div>
           </div>
           <i class="ri-arrow-right-up-line arrow-icon" aria-hidden="true"></i>
         </button>
-      `
-      )
+      `;
+      })
       .join("");
 
     return `<div class="item-stack panel-animate">${html}</div>`;

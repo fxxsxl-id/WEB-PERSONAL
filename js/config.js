@@ -10,7 +10,7 @@
 window.PORTFOLIO_CONFIG = {
   // Pengaturan Umum & SEO
   siteTitle: "Muhammad Paisal — GIS Analyst & Urban Regional Planning",
-  defaultTheme: "dark", // "dark" | "light"
+  defaultTheme: "light", // "dark" | "light"
   defaultLang: "id", // "id" | "en"
   showAmbientAura: true,
   enableSpotlight: true,
@@ -83,6 +83,28 @@ window.PORTFOLIO_CONFIG = {
       ],
       stack: ["Leaflet.js", "GeoJSON", "Google Sheets", "JavaScript"],
       liveUrl: "https://lahan.fxxsxl.cloud/",
+      repoUrl: "https://github.com/fxxsxl-id",
+      featured: true,
+    },
+    {
+      id: "geotag-studio",
+      title: "GeoTag Studio — Photo Geotagging & EXIF",
+      subtitle: "Geotagging Foto, EXIF GPS, Stamp Lokasi & Batch Peta",
+      year: "2026",
+      category: "GeoApp · Live",
+      role: "GIS Analyst & Web Developer",
+      icon: "ri-camera-lens-line",
+      accent: "#10b981",
+      gradient: "linear-gradient(135deg, #047857 0%, #10b981 55%, #0ea5e9 100%)",
+      summary:
+        "Aplikasi web 100% client-side untuk membaca & menanam metadata EXIF GPS, memilih titik koordinat di peta interaktif, serta membuat stamp lokasi & telemetri resolusi penuh langsung di browser tanpa mengunggah foto ke server.",
+      highlights: [
+        "3 mode kerja: Editor & Stamp (4 template visual), Batch Peta (plotting banyak foto), dan Inspektor & Pembersih EXIF",
+        "Sinkronisasi 2 arah koordinat DD / DMS / UTM WGS84, reverse-geocoding otomatis, elevasi mdpl, & kompas azimut",
+        "Ekspor resolusi penuh JPEG/PNG dengan EXIF GPS tertanam, paket batch ZIP, serta ekspor spasial GeoJSON, KML, & CSV",
+      ],
+      stack: ["Leaflet.js", "Canvas API", "EXIF GPS", "GeoJSON / KML"],
+      liveUrl: "https://geotag.fxxsxl.cloud/",
       repoUrl: "https://github.com/fxxsxl-id",
       featured: true,
     },
@@ -194,6 +216,12 @@ window.PORTFOLIO_CONFIG = {
       url: "https://lahan.fxxsxl.cloud/",
     },
     {
+      title: "GeoTag Studio — Geotagging Foto & EXIF GPS",
+      subtitle: "Stamp lokasi, konversi DD/DMS/UTM, & batch peta lokal di browser (geotag.fxxsxl.cloud)",
+      icon: "ri-camera-lens-line",
+      url: "https://geotag.fxxsxl.cloud/",
+    },
+    {
       title: "Lihat & Unduh Curriculum Vitae (CV)",
       subtitle: "Ringkasan pengalaman GIS, perencanaan wilayah/kota, & sertifikasi",
       icon: "ri-file-text-line",
@@ -263,6 +291,19 @@ window.PORTFOLIO_CONFIG = {
           "Manages 1,264 spatial features synced from Google Sheets (759 land parcels, 426 boundary markers, & 82 BMN signs)",
           "Includes NIS/owner/coordinate search, live layer symbology editor, area/distance measurement, & GeoJSON export",
           "Supports 5 basemaps, Spatial Zoning overlay, client-side GeoJSON/KML/CSV/WMS upload, & 3D Cadastre perspective",
+        ],
+      },
+      "geotag-studio": {
+        title: "GeoTag Studio — Photo Geotagging & EXIF",
+        subtitle: "Photo Geotagging, EXIF GPS, Location Stamp & Batch Map",
+        category: "GeoApp · Live",
+        role: "GIS Analyst & Web Developer",
+        summary:
+          "100% client-side web app for reading & embedding EXIF GPS metadata, picking coordinates on an interactive Leaflet map, and rendering full-resolution geotag/telemetry stamps directly in the browser without uploading photos to any server.",
+        highlights: [
+          "3 workspaces: Editor & Stamp (4 templates), Batch Map (multi-photo map plotting), and EXIF Inspector & Sanitizer",
+          "Two-way WGS84 DD / DMS / UTM coordinate sync, auto reverse-geocoding, terrain elevation (m), & compass azimuth",
+          "Full-resolution JPEG/PNG export with embedded EXIF GPS, batch ZIP bundles, plus GeoJSON, KML, & CSV spatial export",
         ],
       },
     },
@@ -349,6 +390,10 @@ window.PORTFOLIO_CONFIG = {
       {
         title: "BPBPK East Kalimantan Land Acquisition WebGIS",
         subtitle: "Interactive land parcel, boundary marker, & BMN portal (lahan.fxxsxl.cloud)",
+      },
+      {
+        title: "GeoTag Studio — Photo Geotagging & EXIF GPS",
+        subtitle: "Location stamp, DD/DMS/UTM converter, & client-side batch map (geotag.fxxsxl.cloud)",
       },
       {
         title: "View & Download Curriculum Vitae (CV)",
